@@ -5,7 +5,7 @@ A kitchen log styled as a shopping pad pinned to a fridge door, with pencil tick
 **Done when:** Opening index.html shows every dish from the script list with its count and day, readable on phone and wide screen.
 
 - [x] One index.html page with the dishes drawn from a script list
-- [ ] Pad styling: pencil-grey type, cream paper, big and small sizes (being worked on)
+- [x] Pad styling: pencil-grey type, cream paper, big and small sizes
 - [ ] SVG magnets and a pinned corner on the pad
 - [ ] Margin notes only where the record actually gives them
 

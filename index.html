@@ -48,11 +48,16 @@ li {
   border-bottom: 1px solid #d9d2bd;
 }
 .name {
-  font-size: 1.15rem;
+  font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: #5d6269;
 }
 .meta {
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   color: #7b8087;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 </style>
@@ -67,7 +72,7 @@ li {
 // The dishes. A new one is one more line here.
 // day is only given where the record has it.
 var DISHES = [
-  { name: 'cheese omelette', count: 1, day: 3 },
+  { name: 'cheese omelette', count: 2, day: 3 },
   { name: 'pasta with tomato sauce', count: 1, day: 2 },
   { name: 'peanut butter and jam sandwich', count: 1, day: 1 },
   { name: 'spaghetti', count: 1, day: 2 },
