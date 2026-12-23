@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Fridge Pad: Odessa's Kitchen Log</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #2b2f33;
+  color: #4a4f55;
+  font-family: 'Trebuchet MS', Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px;
+  box-sizing: border-box;
+}
+.pad {
+  background: #f6f1e3;
+  width: 100%;
+  max-width: 520px;
+  padding: 28px 24px;
+  box-sizing: border-box;
+}
+h1 {
+  font-size: 1.6rem;
+  font-weight: normal;
+  margin: 0 0 4px;
+  letter-spacing: 0.02em;
+}
+.sub {
+  font-size: 0.85rem;
+  color: #7b8087;
+  margin: 0 0 18px;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #d9d2bd;
+}
+.name {
+  font-size: 1.15rem;
+}
+.meta {
+  font-size: 0.85rem;
+  color: #7b8087;
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+<main class='pad'>
+  <h1>Odessa's Kitchen Log</h1>
+  <p class='sub'>Fridge Pad</p>
+  <ul id='dishes'></ul>
+</main>
+<script>
+// The dishes. A new one is one more line here.
+// day is only given where the record has it.
+var DISHES = [
+  { name: 'cheese omelette', count: 1, day: 3 },
+  { name: 'pasta with tomato sauce', count: 1 },
+  { name: 'peanut butter and jam sandwich', count: 1 },
+  { name: 'spaghetti', count: 1 },
+  { name: 'tuna sandwiches', count: 1, day: 2 }
+];
+
+function countText(n) {
+  if (n === 1) {
+    return 'once';
+  }
+  return n + ' times';
+}
+
+function drawDishes() {
+  var list = document.getElementById('dishes');
+  DISHES.forEach(function (dish) {
+    var li = document.createElement('li');
+    var name = document.createElement('span');
+    name.className = 'name';
+    name.textContent = dish.name;
+    var meta = document.createElement('span');
+    meta.className = 'meta';
+    var parts = [countText(dish.count)];
+    if (dish.day !== undefined) {
+      parts.push('day ' + dish.day);
+    }
+    meta.textContent = parts.join(', ');
+    li.appendChild(name);
+    li.appendChild(meta);
+    list.appendChild(li);
+  });
+}
+
+drawDishes();
+</script>
+</body>
+</html>
