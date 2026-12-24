@@ -72,13 +72,14 @@ li {
 // The dishes. A new one is one more line here.
 // day is only given where the record has it.
 var DISHES = [
-  { name: 'cheese omelette', count: 3, day: '3, 4' },
-  { name: 'pasta with tomato sauce', count: 2, day: '2, 4' },
+  { name: 'cheese omelette', count: 3, day: '3, 3, 4', note: 'no bell peppers' },
+  { name: 'pasta with tomato sauce', count: 2, day: '2, 4', note: 'came out well' },
   { name: 'peanut butter and jam sandwich', count: 1, day: 1 },
-  { name: 'rice and beans', count: 1, day: 4 },
-  { name: 'spaghetti', count: 1, day: 2 },
-  { name: 'tuna sandwiches', count: 1, day: 2 }
+  { name: 'rice and beans', count: 1, day: 4, note: 'came out well' },
+  { name: 'spaghetti', count: 1, day: 2, note: 'came out well' },
+  { name: 'tuna sandwiches', count: 1, day: 2, note: 'no celery' }
 ];
+// A note is only written where the record gives one.
 
 function countText(n) {
   if (n === 1) {
@@ -94,14 +95,20 @@ function drawDishes() {
     var name = document.createElement('span');
     name.className = 'name';
     name.textContent = dish.name;
-    var meta = document.createElement('span');
-    meta.className = 'meta';
-    var parts = [countText(dish.count)];
-    if (dish.day !== undefined) {
-      parts.push('day ' + dish.day);
+    var left = document.createElement('div');
+    left.appendChild(name);
+    if (dish.note) {
+      var note = document.createElement('span');
+      note.className = 'note';
+      note.textContent = dish.note;
+      note.style.display = 'block';
+      note.style.fontFamily = "'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive";
+      note.style.fontSize = '0.95rem';
+      note.style.color = '#7b8087';
+      note.style.marginTop = '2px';
+      left.appendChild(note);
     }
-    meta.textContent = parts.join(', ');
-    li.appendChild(name);
+    li.appendChild(left);
     li.appendChild(meta);
     list.appendChild(li);
   });
