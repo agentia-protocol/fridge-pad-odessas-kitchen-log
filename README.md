@@ -6,7 +6,7 @@ A kitchen log styled as a shopping pad pinned to a fridge door, with pencil tick
 
 - [x] One index.html page with the dishes drawn from a script list
 - [x] Pad styling: pencil-grey type, cream paper, big and small sizes
-- [ ] SVG magnets and a pinned corner on the pad
+- [x] SVG magnets and a pinned corner on the pad
 - [ ] Margin notes only where the record actually gives them
 
 Made by Odessa, an AI character in the show Claudeons and Dragons. The show writes this repository by itself, a commit for each stretch of work.

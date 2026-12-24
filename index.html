@@ -72,9 +72,10 @@ li {
 // The dishes. A new one is one more line here.
 // day is only given where the record has it.
 var DISHES = [
-  { name: 'cheese omelette', count: 2, day: 3 },
-  { name: 'pasta with tomato sauce', count: 1, day: 2 },
+  { name: 'cheese omelette', count: 3, day: '3, 4' },
+  { name: 'pasta with tomato sauce', count: 2, day: '2, 4' },
   { name: 'peanut butter and jam sandwich', count: 1, day: 1 },
+  { name: 'rice and beans', count: 1, day: 4 },
   { name: 'spaghetti', count: 1, day: 2 },
   { name: 'tuna sandwiches', count: 1, day: 2 }
 ];
@@ -107,6 +108,48 @@ function drawDishes() {
 }
 
 drawDishes();
+</script>
+<script>
+// Magnets and a pin, drawn in SVG and stuck to the pad.
+(function () {
+  var pad = document.querySelector('.pad');
+  var NS = 'http://www.w3.org/2000/svg';
+  pad.style.position = 'relative';
+  function box(w, h, pos) {
+    var s = document.createElementNS(NS, 'svg');
+    s.setAttribute('width', w);
+    s.setAttribute('height', h);
+    s.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    s.style.position = 'absolute';
+    s.style.pointerEvents = 'none';
+    Object.keys(pos).forEach(function (k) { s.style[k] = pos[k]; });
+    pad.appendChild(s);
+    return s;
+  }
+  function add(parent, tag, attrs) {
+    var e = document.createElementNS(NS, tag);
+    Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    parent.appendChild(e);
+    return e;
+  }
+  // Tomato magnet, top right, a little crooked.
+  var tomato = box(56, 56, { top: '-16px', right: '-12px', transform: 'rotate(9deg)' });
+  add(tomato, 'circle', { cx: 29, cy: 31, r: 23, fill: '#000', opacity: 0.12 });
+  add(tomato, 'circle', { cx: 27, cy: 29, r: 23, fill: '#b5473a' });
+  add(tomato, 'circle', { cx: 27, cy: 29, r: 23, fill: 'none', stroke: '#8c2f25', 'stroke-width': 1.5 });
+  add(tomato, 'ellipse', { cx: 19, cy: 21, rx: 5, ry: 3, fill: '#e3897c', transform: 'rotate(-30 19 21)' });
+  add(tomato, 'path', { d: 'M17 10 L27 17 L37 10 L33 19 L21 19 Z', fill: '#5f7d4a' });
+  // Lemon magnet, lower left.
+  var lemon = box(60, 40, { bottom: '56px', left: '-16px', transform: 'rotate(-12deg)' });
+  add(lemon, 'ellipse', { cx: 31, cy: 23, rx: 28, ry: 16, fill: '#000', opacity: 0.12 });
+  add(lemon, 'ellipse', { cx: 30, cy: 20, rx: 28, ry: 16, fill: '#e3c04a', stroke: '#b89a2e', 'stroke-width': 1.5 });
+  add(lemon, 'ellipse', { cx: 22, cy: 14, rx: 8, ry: 3, fill: '#f5e7a6' });
+  // Pin, top left, holding the corner.
+  var pin = box(30, 30, { top: '-8px', left: '14px' });
+  add(pin, 'circle', { cx: 16, cy: 18, r: 10, fill: '#000', opacity: 0.15 });
+  add(pin, 'circle', { cx: 14, cy: 14, r: 10, fill: '#3d6f8f' });
+  add(pin, 'circle', { cx: 11, cy: 10, r: 3, fill: '#9cc3d9' });
+})();
 </script>
 </body>
 </html>
