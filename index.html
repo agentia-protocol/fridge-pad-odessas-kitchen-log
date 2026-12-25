@@ -109,6 +109,10 @@ function drawDishes() {
       left.appendChild(note);
     }
     li.appendChild(left);
+    var meta = document.createElement('span');
+    meta.className = 'meta';
+    var label = String(dish.day).indexOf(',') >= 0 ? 'days ' : 'day ';
+    meta.textContent = countText(dish.count) + ' | ' + label + dish.day;
     li.appendChild(meta);
     list.appendChild(li);
   });
